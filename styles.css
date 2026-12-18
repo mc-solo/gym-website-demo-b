@@ -151,8 +151,6 @@ label.field input,label.field select,label.field textarea{width:100%}
 .plan-card{padding:30px;display:flex;flex-direction:column;gap:8px;position:relative}
 .plan-card.best{border:2px solid var(--accent);transform:translateY(-6px)}
 .plan-card ul{list-style:none;padding:0;margin:12px 0 20px;display:grid;gap:9px}
-.plan-card ul li::before{content:"\2713  ";color:var(--accent2);font-weight:900}
-html[data-theme="a"] .plan-card ul li::before{color:var(--accent)}
 .best-tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--accent);color:var(--on-accent);font-weight:900;padding:5px 16px;border-radius:999px;font-size:.8rem;letter-spacing:.05em}
 html[data-theme="b"] .best-tag{background:#f59e0b;color:#231a05}
 table.compare{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--card-radius);overflow:hidden}
@@ -239,3 +237,103 @@ html[data-theme="b"] .toggle-btn.on{color:#15803d}
   body{padding:0;background:#fff}
   .poster{box-shadow:none;border:2px solid #111}
 }
+
+/* Lucide icons, simple and elegant restraint */
+.icon,.lucide{width:20px;height:20px;stroke-width:1.8;flex-shrink:0;vertical-align:-4px}
+.btn .lucide{width:18px;height:18px}
+.goal-icon{color:var(--accent2);line-height:1}
+html[data-theme="a"] .goal-icon{color:var(--accent)}
+.goal-icon .lucide{width:30px;height:30px;stroke-width:1.7}
+.burger .lucide{width:24px;height:24px}
+.modal-close{display:grid;place-items:center}
+.modal-close .lucide{width:20px;height:20px}
+.big-check .lucide{width:34px;height:34px;stroke-width:2}
+.mobile-bar .lucide{width:22px;height:22px}
+.toast{display:flex;align-items:center;justify-content:center;gap:9px;text-align:left}
+.toast .lucide{color:var(--accent2)}
+html[data-theme="a"] .toast .lucide{color:var(--accent)}
+.explore-link{display:inline-flex;align-items:center;gap:6px}
+.explore-link .lucide{width:17px;height:17px}
+.admin-side a{display:flex;align-items:center;gap:9px}
+.admin-side a .lucide{width:18px;height:18px}
+.plan-card ul li{display:flex;gap:9px;align-items:flex-start}
+.plan-card ul li .lucide{width:17px;height:17px;margin-top:3px;color:var(--accent2)}
+html[data-theme="a"] .plan-card ul li .lucide{color:var(--accent)}
+/* Elegant spacing and hierarchy, Equinox style restraint */
+.section{padding:76px 0}
+.grid{gap:24px}
+.card-body{padding:22px}
+.section-head{margin-bottom:34px}
+.eyebrow{letter-spacing:.18em}
+.lead{line-height:1.65}
+.site-header{padding:14px 24px}
+.main-nav a{padding:9px 12px}
+@media (max-width:760px){.section{padding:52px 0}.site-header{padding:12px 16px}}
+
+/* Dedicated QR menu, seamless mobile first */
+html,body{overflow-x:hidden}
+.menu-hero{padding:34px 0 18px}
+.menu-hero h1{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:.35rem}
+.menu-hero .lead{font-size:1.02rem}
+.how-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.how-step{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:700;font-size:.9rem}
+.how-step .lucide{width:17px;height:17px;color:var(--accent)}
+.menu-sticky{top:67px;padding:12px 0 6px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px)}
+.chip-row{scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:8px}
+.chip{min-height:46px;padding:10px 18px}
+.menu-tools input[type="search"]{min-height:50px;border-radius:999px;padding-left:18px}
+.menu-tools select{min-height:50px;border-radius:999px}
+.meal-card{box-shadow:0 10px 30px rgba(60,70,40,.10)}
+.meal-card img.cover{aspect-ratio:16/10}
+.meal-card h3{font-size:1.18rem}
+.meal-price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+.meal-price-row .price{font-size:1.35rem;color:var(--accent)}
+.macros{color:var(--muted);font-size:.9rem}
+.order-box{background:var(--accent-soft);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px}
+.order-box p{margin:0 0 12px;font-weight:700}
+.contact-strip{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:var(--card-radius);padding:24px;margin-top:34px}
+.footer-grid{grid-template-columns:2fr 1fr 1.2fr}
+.modal-backdrop{animation:fadeIn .18s ease}
+.modal-sheet{animation:sheetUp .24s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetUp{from{transform:translateY(26px);opacity:.6}to{transform:translateY(0);opacity:1}}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .menu-hero{padding:24px 0 12px}
+  .menu-hero h1{font-size:2.05rem}
+  .how-row{display:none}
+  .menu-sticky{top:63px}
+  .menu-tools{gap:8px}
+  .menu-tools input[type="search"]{flex:1 1 100%;order:-1}
+  .menu-tools select{flex:1;min-width:0}
+  #shareMenu{flex:0 0 auto}
+  .menu-tools .switch{min-height:46px}
+  .grid{gap:18px}
+  .meal-card img.cover{aspect-ratio:16/10}
+  .meal-card .card-body{padding:18px;gap:7px}
+  .meal-card .btn{min-height:52px}
+  .mobile-bar{grid-template-columns:repeat(3,1fr)}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  .site-footer{padding-bottom:120px}
+  .footer-grid{grid-template-columns:1fr}
+  .modal-sheet{max-height:94dvh}
+  .contact-strip{padding:20px}
+  .contact-strip .btn{flex:1}
+}
+/* Mobile seamless polish from 390px screenshot check */
+@media (max-width:760px){
+  .brand{min-width:0}
+  .brand-text small{font-size:.52rem;letter-spacing:.18em;white-space:nowrap}
+  .burger{flex-shrink:0}
+  .demo-ribbon{font-size:.72rem;padding:6px 10px}
+  .menu-hero{padding:18px 0 8px}
+  .menu-hero .eyebrow{font-size:.7rem;letter-spacing:.12em}
+  .menu-hero h1{font-size:1.9rem;margin-bottom:.25rem}
+  .menu-hero .lead{font-size:.97rem;line-height:1.5}
+  .banner{padding:10px 14px;font-size:.92rem;margin-bottom:10px}
+  .menu-sticky{padding:10px 0 2px}
+  .menu-tools select{flex:1 1 150px}
+  .chip{min-height:42px;padding:8px 15px;font-size:.92rem}
+  .chip-row{padding-bottom:6px}
+}
+#shareMenu{white-space:nowrap}
