@@ -531,8 +531,8 @@ function render(){
   app.classList.remove("view-enter"); void app.offsetWidth; app.classList.add("view-enter");
   bindMealButtons(app);
   if(after) after();
-  $$(".main-nav a").forEach(a => a.classList.toggle("active",
-    a.getAttribute("href") === "#" + path || (path === "/" && a.getAttribute("href") === "#/menu")));
+  const activeHref = (path === "/" || path === "/menu") ? "#/menu" : path.startsWith("/admin") ? "#/admin" : "#" + path;
+  $$(".main-nav a, .mobile-bar a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === activeHref));
   refreshIcons();
   window.scrollTo({top:0,behavior:"instant"});
 }
