@@ -11,7 +11,7 @@ const IMG = {
   dark: "https://www.become.amsterdam/images/hero-bg.png"
 };
 
-const IMG_FALLBACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314532d'/%3E%3Cstop offset='1' stop-color='%23a3e635'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g)'/%3E%3Ctext x='400' y='310' font-family='Arial' font-size='42' font-weight='900' fill='white' text-anchor='middle'%3EAPEX FITNESS DEMO%3C/text%3E%3C/svg%3E";
+const IMG_FALLBACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314532d'/%3E%3Cstop offset='1' stop-color='%23a3e635'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g)'/%3E%3Ctext x='400' y='310' font-family='Arial' font-size='42' font-weight='900' fill='white' text-anchor='middle'%3EBRAVE WELLNESS DEMO%3C/text%3E%3C/svg%3E";
 
 const SAMPLE_MEALS = [
   {id:1,name:"Grilled Chicken Protein Bowl",category:"High Protein",goals:["High Protein","Muscle Gain"],price:450,calories:620,protein:48,carbs:52,fat:18,tags:["Bestseller"],available:true,featured:true,img:"https://cdn.foodishtalk.com/images/featured_image_row_5_8fa1d818-57.jpg",desc:"Grilled chicken, quinoa and roasted vegetables.",ingredients:"Chicken breast, quinoa, broccoli, peppers, cherry tomato, herbs.",allergens:"None listed in sample. Confirm before launch."},
@@ -591,7 +591,7 @@ function viewQrPoster(){
       <p class="poster-url">${MENU_URL}</p>
       <p class="muted">Point your phone camera at the code. No app needed.</p>
       <div class="no-print" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px">
-        <a class="btn btn-primary" href="qr-menu.svg" download="apex-fitness-demo-menu-qr.svg">Download QR SVG</a>
+        <a class="btn btn-primary" href="qr-menu.svg" download="brave-wellness-menu-qr.svg">Download QR SVG</a>
         <button class="btn btn-ghost" onclick="window.print()">Print Poster</button>
         <a class="btn btn-soft" href="#/menu">Open Menu</a>
       </div>
@@ -635,7 +635,7 @@ function viewAdminDashboard(){
       <a class="btn btn-primary" href="#/admin/add">Add Item</a>
       <a class="btn btn-ghost" href="#/admin/items">Mark Sold Out</a>
       <a class="btn btn-soft" href="#/menu">Preview Menu</a>
-      <a class="btn btn-soft" href="qr-menu.svg" download="apex-fitness-demo-menu-qr.svg">Download QR</a>
+      <a class="btn btn-soft" href="qr-menu.svg" download="brave-wellness-menu-qr.svg">Download QR</a>
     </div>
     <h2 style="margin-bottom:16px">Featured on menu</h2>
     <div class="grid grid-3">${meals.filter(m => m.featured).slice(0,3).map(mealCard).join("")}</div>
@@ -792,7 +792,7 @@ function viewAdminQr(){
         <div class="qr-box"><img src="qr-menu.svg" alt="QR code linking to the demo meal menu"></div>
         <p class="poster-url" style="margin-top:16px">${MENU_URL}</p>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">
-          <a class="btn btn-primary" href="qr-menu.svg" download="apex-fitness-demo-menu-qr.svg">Download QR SVG</a>
+          <a class="btn btn-primary" href="qr-menu.svg" download="brave-wellness-menu-qr.svg">Download QR SVG</a>
           <a class="btn btn-ghost" href="#/qr-poster">Printable Poster</a>
         </div>
       </div>
