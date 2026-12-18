@@ -34,9 +34,6 @@ p{margin:0 0 1rem}.muted{color:var(--muted)}
 .eyebrow{color:var(--accent2);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin-bottom:.6rem}
 html[data-theme="a"] .eyebrow{color:var(--accent)}
 .lead{font-size:1.12rem;color:var(--muted);max-width:680px}
-.demo-ribbon{background:var(--accent);color:var(--on-accent);text-align:center;font-weight:800;font-size:.78rem;letter-spacing:.06em;padding:7px 12px}
-html[data-theme="b"] .demo-ribbon{background:#f59e0b;color:#231a05}
-
 /* Header */
 .site-header{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:18px;padding:12px 20px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
@@ -233,7 +230,7 @@ html[data-theme="b"] .toggle-btn.on{color:#15803d}
   body{padding-bottom:72px}
 }
 @media print{
-  .site-header,.site-footer,.mobile-bar,.demo-ribbon,.no-print{display:none !important}
+  .site-header,.site-footer,.mobile-bar,.no-print{display:none !important}
   body{padding:0;background:#fff}
   .poster{box-shadow:none;border:2px solid #111}
 }
@@ -271,7 +268,7 @@ html[data-theme="a"] .plan-card ul li .lucide{color:var(--accent)}
 @media (max-width:760px){.section{padding:52px 0}.site-header{padding:12px 16px}}
 
 /* Dedicated QR menu, seamless mobile first */
-html,body{overflow-x:hidden}
+html,body{overflow-x:clip}
 .menu-hero{padding:34px 0 18px}
 .menu-hero h1{font-size:clamp(2rem,6vw,3.2rem);margin-bottom:.35rem}
 .menu-hero .lead{font-size:1.02rem}
@@ -325,8 +322,7 @@ html,body{overflow-x:hidden}
   .brand{min-width:0}
   .brand-text small{font-size:.52rem;letter-spacing:.18em;white-space:nowrap}
   .burger{flex-shrink:0}
-  .demo-ribbon{font-size:.72rem;padding:6px 10px}
-  .menu-hero{padding:18px 0 8px}
+    .menu-hero{padding:18px 0 8px}
   .menu-hero .eyebrow{font-size:.7rem;letter-spacing:.12em}
   .menu-hero h1{font-size:1.9rem;margin-bottom:.25rem}
   .menu-hero .lead{font-size:.97rem;line-height:1.5}
@@ -337,3 +333,81 @@ html,body{overflow-x:hidden}
   .chip-row{padding-bottom:6px}
 }
 #shareMenu{white-space:nowrap}
+
+.footer-note{font-size:.82rem;color:var(--muted)}
+
+/* Liquid Glass, light fresh. Glass on floating controls only, per Apple HIG
+   Materials: translucent layer above content, used sparingly. Meal cards
+   stay solid-ish with no backdrop blur, for smooth mobile scrolling. */
+body{background:#faf7f0}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(680px 440px at 92% -6%,rgba(34,197,94,.20),transparent 62%),
+    radial-gradient(560px 460px at -14% 30%,rgba(245,158,11,.13),transparent 60%),
+    linear-gradient(180deg,#faf7f0,#f6f2e7 48%,#faf7f0)}
+.site-header{top:10px;margin:10px 14px 0;border-radius:22px;flex-wrap:nowrap;
+  background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.42) 48%,rgba(34,197,94,.10));
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  border:1px solid rgba(255,255,255,.68);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 16px 38px rgba(60,70,40,.14)}
+.brand{min-width:0}.brand-text small{letter-spacing:.18em;white-space:nowrap}
+.main-nav{flex-wrap:nowrap}.header-actions{margin-left:auto;flex-shrink:0}
+.card{background:linear-gradient(165deg,rgba(255,255,255,.96),rgba(255,255,255,.82));
+  border:1px solid rgba(255,255,255,.75);border-radius:26px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 10px 26px rgba(60,70,40,.10)}
+.meal-card{content-visibility:auto;contain-intrinsic-size:auto 430px}
+.banner{background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.28);border-radius:18px}
+.menu-sticky{top:92px;background:linear-gradient(135deg,rgba(255,255,255,.70),rgba(255,255,255,.46));
+  border:1px solid rgba(255,255,255,.70);border-radius:22px;margin:10px 14px 0;padding:12px 6px 4px;
+  -webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 16px 36px rgba(60,70,40,.13)}
+.menu-tools input[type="search"]{background:rgba(255,255,255,.78);border-color:rgba(20,83,45,.14)}
+.chip{background:rgba(255,255,255,.66);border-color:rgba(20,83,45,.13)}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip-row{overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.modal-backdrop{background:rgba(23,33,26,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.modal-sheet{background:rgba(250,247,240,.90);border:1px solid rgba(255,255,255,.75);border-bottom:0;
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95)}
+.toast{background:rgba(255,255,255,.88);border-color:rgba(34,197,94,.4);
+  -webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%)}
+@media (max-width:760px){
+  .site-header{margin:8px 10px 0;padding:10px 12px;border-radius:20px}
+  .burger{margin-left:auto}
+  .main-nav{background:rgba(250,247,240,.94);border-color:rgba(255,255,255,.75);border-radius:20px;
+    -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
+  .mobile-bar{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));border-radius:24px;
+    background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,255,255,.52));
+    -webkit-backdrop-filter:blur(20px) saturate(175%);backdrop-filter:blur(20px) saturate(175%);
+    border:1px solid rgba(255,255,255,.72);padding:7px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 18px 40px rgba(60,70,40,.18)}
+  .menu-sticky{top:84px;margin:8px 10px 0}
+  body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+
+/* Short smooth transitions, transform and opacity only */
+#app.view-enter{animation:viewIn .24s cubic-bezier(.22,.8,.32,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#menuGrid.grid-fade{animation:gridIn .2s ease-out both}
+@keyframes gridIn{from{opacity:.35}to{opacity:1}}
+.card{transition:transform .22s ease-out,border-color .22s ease-out}
+@media (hover:hover){.card:hover{transform:translateY(-3px);border-color:rgba(34,197,94,.45)}}
+.btn{transition:transform .16s ease-out,opacity .16s ease-out}
+.btn:active{transform:scale(.97)}
+.chip{transition:transform .16s ease-out,background-color .18s ease-out,color .18s ease-out}
+.chip:active{transform:scale(.96)}
+.main-nav a{transition:background-color .18s ease-out,color .18s ease-out}
+.modal-backdrop{animation:fadeIn .18s ease-out both}
+.modal-sheet{animation:sheetUp .28s cubic-bezier(.22,.8,.32,1) both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetUp{from{transform:translateY(28px);opacity:.5}to{transform:none;opacity:1}}
+.card img.cover,.hero-img{animation:imgIn .3s ease-out both}
+@keyframes imgIn{from{opacity:.35}to{opacity:1}}
+@media (max-width:760px){.main-nav.open{animation:navIn .22s ease-out both}
+  @keyframes navIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+@media (prefers-reduced-transparency:reduce){
+  .site-header,.menu-sticky,.mobile-bar,.modal-sheet,.toast,.main-nav{background:#fffdf7;-webkit-backdrop-filter:none;backdrop-filter:none}
+}

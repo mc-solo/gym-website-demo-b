@@ -1,7 +1,9 @@
-# Brave Wellness and Excellency Center Meal Menu Demo
+# The Brave Kitchen QR Menu Demo
 
-Dedicated QR menu project only. This is not a gym website. Customers scan
-the QR code and land straight on the meal menu.
+Dedicated QR menu project only, branded The Brave Kitchen by Brave
+Wellness and Excellency Center. This is not a gym website. Customers scan
+the QR code and land straight on the menu. No top demo ribbon, sample
+note lives in the footer only.
 
 Live demo target: https://mc-solo.github.io/gym-website-demo-b/
 
@@ -28,18 +30,23 @@ WhatsApp with the item name and price already written.
 
 ## Design
 
-Clean Fresh Wellness: warm off-white background, deep green, rounded cards.
-Kept simple, elegant and seamless on mobile with generous spacing, one
-clear action, sticky category chips, one column meal cards, big tap
-targets, fixed image aspect ratio so the layout does not jump, and Lucide
-icons throughout. No emoji icons.
+Clean Fresh Wellness with Liquid Glass: cream, deep green, fresh green,
+one warm apricot touch. Following Apple HIG Materials, glass (translucent
+blur plus saturate, bright edge highlight, soft shadow) sits only on
+floating controls: header, sticky search and category bar, mobile bottom
+bar, modal sheet and toast. Meal cards carry no backdrop blur, use fixed
+image aspect ratio, lazy async images and content-visibility, so mobile
+scrolling stays neat and smooth with no layout shift. Unnecessary features
+removed: no sorting, goal filters, available-only toggle, copy-link button
+or contact strip. Short transitions only, transform and opacity, 160 to
+280ms, with prefers-reduced-motion and reduced-transparency fallbacks.
+Lucide icons throughout, no emoji icons.
 
 ## Pages and functionality
 
-- Meal Menu at `#/` and `#/menu`: 12 sample meals with images, ETB prices,
-  calories, protein and tags, sold out state, search, sticky category
-  chips, goal filters, Available Only toggle, sort by featured, price,
-  protein or calories, copy menu link, and a demo order contact strip.
+- Brave Kitchen Menu at `#/` and `#/menu`: 12 sample meals with images, ETB
+  prices, calories, protein, at most one small tag, sold out state, search
+  and sticky category chips. Nothing else.
 - Meal detail bottom sheet: ingredients, allergens, full macros and a demo
   order message the customer can copy.
 - QR Poster at `#/qr-poster`: printable poster with the real QR code,
@@ -56,7 +63,7 @@ demo state only. Production needs server side admin login and storage.
 
 ```mermaid
 flowchart LR
-    Customer[Customer] -->|Scans printed QR| Menu[Meal Menu]
+    Customer[Customer] -->|Scans printed QR| Menu[Brave Kitchen Menu]
     Menu --> Detail[Meal Detail Sheet]
     Detail --> Message[Order Message]
     Admin[Admin Demo] --> Items[Menu Items and Toggles]

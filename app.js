@@ -1,11 +1,11 @@
 "use strict";
-/* Brave Wellness and Excellency Center Meal Menu. Dedicated QR menu demo.
+/* The Brave Kitchen by Brave Wellness and Excellency Center. Dedicated QR menu demo.
    Sample meals and prices only. Replace with real menu content, contact
    details and licensed or client photos before launch. */
 
 const MENU_URL = "https://mc-solo.github.io/gym-website-demo-b/#/menu";
 
-const IMG_FALLBACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314532d'/%3E%3Cstop offset='1' stop-color='%23a3e635'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g)'/%3E%3Ctext x='400' y='310' font-family='Arial' font-size='42' font-weight='900' fill='white' text-anchor='middle'%3EBRAVE WELLNESS DEMO%3C/text%3E%3C/svg%3E";
+const IMG_FALLBACK = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='600'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2314532d'/%3E%3Cstop offset='1' stop-color='%23a3e635'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='600' fill='url(%23g)'/%3E%3Ctext x='400' y='310' font-family='Arial' font-size='42' font-weight='900' fill='white' text-anchor='middle'%3EBRAVE KITCHEN%3C/text%3E%3C/svg%3E";
 
 const SAMPLE_MEALS = [
   {id:1,name:"Grilled Chicken Protein Bowl",category:"High Protein",goals:["High Protein","Muscle Gain"],price:450,calories:620,protein:48,carbs:52,fat:18,tags:["Bestseller"],available:true,featured:true,img:"https://cdn.foodishtalk.com/images/featured_image_row_5_8fa1d818-57.jpg",desc:"Grilled chicken, quinoa and roasted vegetables.",ingredients:"Chicken breast, quinoa, broccoli, peppers, cherry tomato, herbs.",allergens:"None listed in sample. Confirm before launch."},
@@ -33,7 +33,7 @@ let categories = store.load("apexDemoCategoriesV1", null);
 if(!Array.isArray(categories) || !categories.length){
   categories = [...new Set(SAMPLE_MEALS.map(m => m.category))].map(name => ({name, visible:true}));
 }
-let settings = store.load("apexDemoSettingsV1", {phone:"Sample phone to be added",telegram:"Sample Telegram to be added",whatsapp:"Sample WhatsApp to be added",hours:"Open daily 5:00 AM to 10:00 PM",banner:"Today meals are ready at reception. Sample banner.",bannerOn:true});
+let settings = store.load("apexDemoSettingsV1", {phone:"Sample phone to be added",telegram:"Sample Telegram to be added",whatsapp:"Sample WhatsApp to be added",hours:"Open daily 5:00 AM to 10:00 PM",banner:"Today at The Brave Kitchen: meals are ready at reception.",bannerOn:true});
 function persist(){ store.save("apexDemoMealsV1", meals); store.save("apexDemoCategoriesV1", categories); store.save("apexDemoSettingsV1", settings); }
 
 const $ = (s, el=document) => el.querySelector(s);
@@ -73,15 +73,14 @@ mainNav.addEventListener("click", e => { if(e.target.tagName === "A") mainNav.cl
 function mealCard(m){
   return `<article class="card meal-card ${m.available ? "" : "soldout"}">
     <div class="img-wrap">
-      <img class="cover" src="${esc(m.img)}" alt="${esc(m.name)}" loading="lazy" onerror="this.onerror=null;this.src=IMG_FALLBACK">
-      <span class="img-badge badge ${m.available ? "badge-ok" : "badge-out"}">${m.available ? "Available" : "Sold Out"}</span>
-      <span class="img-price">${etb(m.price)}</span>
+      <img class="cover" src="${esc(m.img)}" alt="${esc(m.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=IMG_FALLBACK">
+      ${m.available ? "" : '<span class="img-badge badge badge-out">Sold Out</span>'}
     </div>
     <div class="card-body">
       <h3>${esc(m.name)}</h3>
       <p class="muted" style="margin:0">${esc(m.desc)}</p>
       <div class="meal-price-row"><span class="price">${etb(m.price)}</span><span class="macros"><span><b>${m.calories}</b> kcal</span><span><b>${m.protein}g</b> protein</span></span></div>
-      <div class="meta-row">${(m.tags||[]).map(t => `<span class="badge badge-tag">${esc(t)}</span>`).join("")}</div>
+      ${(m.tags||[]).length ? `<div class="meta-row"><span class="badge badge-tag">${esc(m.tags[0])}</span></div>` : ""}
       <div class="spacer"></div>
       <button class="btn ${m.available ? "btn-primary" : "btn-soft"} btn-block" data-meal="${m.id}">${icon("utensils")} ${m.available ? "View and Order" : "View Details"}</button>
     </div>
@@ -95,100 +94,57 @@ function pageHero(eyebrow, title, lead){
   return `<section class="page-hero"><div class="wrap"><div class="eyebrow">${eyebrow}</div><h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">${title}</h1><p class="lead">${lead}</p></div></section>`;
 }
 
-const menuState = {q:"",cat:"All",goal:"All goals",availableOnly:false,sort:"featured"};
+const menuState = {q:"",cat:"All"};
 function filteredMeals(){
   let list = meals.filter(m => {
     const catVisible = categories.find(c => c.name === m.category);
     if(catVisible && !catVisible.visible) return false;
     if(menuState.cat !== "All" && m.category !== menuState.cat) return false;
-    if(menuState.goal !== "All goals" && !(m.goals||[]).includes(menuState.goal)) return false;
-    if(menuState.availableOnly && !m.available) return false;
     if(menuState.q && !(m.name + " " + m.desc + " " + m.category).toLowerCase().includes(menuState.q.toLowerCase())) return false;
     return true;
   });
-  const sorters = {
-    featured:(a,b) => (b.featured - a.featured) || (b.available - a.available),
-    price:(a,b) => a.price - b.price,
-    protein:(a,b) => b.protein - a.protein,
-    calories:(a,b) => a.calories - b.calories
-  };
-  return list.sort(sorters[menuState.sort] || sorters.featured);
+  return list.sort((a,b) => (b.featured - a.featured) || (b.available - a.available));
 }
 function viewMenu(){
   const cats = ["All", ...categories.filter(c => c.visible).map(c => c.name)];
-  const goals = ["All goals","High Protein","Weight Loss","Muscle Gain","Vegetarian"];
   return `
   <section class="page-hero menu-hero"><div class="wrap">
-    <div class="eyebrow">Brave Wellness and Excellency Center Meal Menu</div>
-    <h1>Meal Menu</h1>
-    <p class="lead">Fresh meals with ETB prices, calories and protein. Sample menu, updated from the admin demo.</p>
-    <div class="how-row">
-      <span class="how-step">${icon("qr-code")} Scan</span>
-      <span class="how-step">${icon("utensils")} Choose your meal</span>
-      <span class="how-step">${icon("message-circle")} Order or ask</span>
-    </div>
+    <div class="eyebrow">By Brave Wellness and Excellency Center</div>
+    <h1>The Brave Kitchen</h1>
+    <p class="lead">Fresh meals with ETB prices, calories and protein. Sample menu.</p>
     ${settings.bannerOn ? `<div class="banner">${esc(settings.banner)}</div>` : ""}
   </div></section>
   <div class="menu-sticky"><div class="wrap">
     <div class="menu-tools">
       <input type="search" id="menuSearch" placeholder="Search chicken, shake, salad..." value="${esc(menuState.q)}" aria-label="Search meals">
-      <select id="menuSort" aria-label="Sort meals">
-        <option value="featured" ${menuState.sort==="featured"?"selected":""}>Featured</option>
-        <option value="price" ${menuState.sort==="price"?"selected":""}>Price: Low First</option>
-        <option value="protein" ${menuState.sort==="protein"?"selected":""}>Most Protein</option>
-        <option value="calories" ${menuState.sort==="calories"?"selected":""}>Fewest Calories</option>
-      </select>
-      <label class="switch"><input type="checkbox" id="menuAvailable" ${menuState.availableOnly?"checked":""}> Available only</label>
     </div>
     <div class="chip-row" id="catChips">${cats.map(c => `<button class="chip ${c===menuState.cat?"on":""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("")}</div>
-    <div class="chip-row" id="goalChips">${goals.map(g => `<button class="chip ${g===menuState.goal?"on":""}" data-goal="${esc(g)}">${esc(g)}</button>`).join("")}</div>
   </div></div>
   <section class="section" style="padding-top:28px"><div class="wrap">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-      <p class="muted" id="menuCount" style="margin:0"></p>
-      <button class="btn btn-soft btn-sm" id="shareMenu" type="button">${icon("link")} Copy Link</button>
-    </div>
+    <p class="muted" id="menuCount" style="margin:0 0 14px"></p>
     <div class="grid grid-3" id="menuGrid"></div>
     <div id="menuEmpty"></div>
-    <div class="contact-strip">
-      <div><h3 style="margin-bottom:4px">Order or ask</h3>
-      <p class="muted" style="margin:0">Demo contact buttons. Real phone, Telegram and WhatsApp are added before launch.</p></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn btn-primary" type="button" data-demo-contact>${icon("phone")} Call</button>
-        <button class="btn btn-ghost" type="button" data-demo-contact>${icon("message-circle")} Message</button>
-      </div>
-    </div>
   </div></section>`;
 }
 function renderMenuGrid(){
   const grid = $("#menuGrid"); if(!grid) return;
   const list = filteredMeals();
   grid.innerHTML = list.map(mealCard).join("");
+  grid.classList.remove("grid-fade"); void grid.offsetWidth; grid.classList.add("grid-fade");
   $("#menuCount").textContent = list.length + " meal" + (list.length === 1 ? "" : "s") + " shown.";
   $("#menuEmpty").innerHTML = list.length ? "" :
-    `<div class="empty-state"><h3>Nothing matches</h3><p>Try another search, category or goal. Sold out items stay visible so you know what returns tomorrow.</p></div>`;
+    `<div class="empty-state"><h3>Nothing matches</h3><p>Try another search or category. Sold out items stay visible so you know what returns tomorrow.</p></div>`;
   bindMealButtons(grid);
   refreshIcons();
 }
 function bindMenu(){
   const search = $("#menuSearch");
   search.addEventListener("input", () => { menuState.q = search.value; renderMenuGrid(); });
-  $("#menuSort").addEventListener("change", e => { menuState.sort = e.target.value; renderMenuGrid(); });
-  $("#menuAvailable").addEventListener("change", e => { menuState.availableOnly = e.target.checked; renderMenuGrid(); });
   $$("#catChips .chip").forEach(ch => ch.addEventListener("click", () => {
     menuState.cat = ch.dataset.cat;
     $$("#catChips .chip").forEach(c => c.classList.toggle("on", c === ch));
     renderMenuGrid();
   }));
-  $$("#goalChips .chip").forEach(ch => ch.addEventListener("click", () => {
-    menuState.goal = ch.dataset.goal;
-    $$("#goalChips .chip").forEach(c => c.classList.toggle("on", c === ch));
-    renderMenuGrid();
-  }));
-  $("#shareMenu").addEventListener("click", async () => {
-    try{ await navigator.clipboard.writeText(MENU_URL); toast("Menu link copied: " + MENU_URL); }
-    catch(e){ toast("Menu link: " + MENU_URL); }
-  });
   renderMenuGrid();
 }
 
@@ -246,14 +202,14 @@ function bindMealButtons(root=document){
 function viewQrPoster(){
   return `<section class="poster-wrap">
     <div class="poster">
-      <div class="eyebrow">Brave Wellness and Excellency Center Meal Menu</div>
-      <h1 style="font-size:2.6rem">Scan for<br>Meal Menu</h1>
-      <p class="muted">Healthy meals with images, ETB prices, calories and protein.</p>
+      <div class="eyebrow">The Brave Kitchen</div>
+      <h1 style="font-size:2.6rem">Scan for<br>the Menu</h1>
+      <p class="muted">By Brave Wellness and Excellency Center. Healthy meals with ETB prices, calories and protein.</p>
       <div class="qr-box"><img src="qr-menu.svg" alt="QR code linking to the demo meal menu"></div>
       <p class="poster-url">${MENU_URL}</p>
       <p class="muted">Point your phone camera at the code. No app needed.</p>
       <div class="no-print" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px">
-        <a class="btn btn-primary" href="qr-menu.svg" download="brave-wellness-menu-qr.svg">${icon("download")} Download QR SVG</a>
+        <a class="btn btn-primary" href="qr-menu.svg" download="brave-kitchen-menu-qr.svg">${icon("download")} Download QR SVG</a>
         <button class="btn btn-ghost" onclick="window.print()">${icon("printer")} Print Poster</button>
         <a class="btn btn-soft" href="#/menu">${icon("utensils")} Open Menu</a>
       </div>
@@ -566,18 +522,19 @@ function render(){
   else html = `<section class="section"><div class="wrap"><div class="empty-state">
       <h1>404</h1><p>That page does not exist in this QR menu demo.</p>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-        <a class="btn btn-primary" href="#/menu">${icon("utensils")} Meal Menu</a>
+        <a class="btn btn-primary" href="#/menu">${icon("utensils")} Brave Kitchen Menu</a>
         <a class="btn btn-ghost" href="#/qr-poster">${icon("qr-code")} QR Poster</a>
         <a class="btn btn-soft" href="#/admin">${icon("settings")} Admin Demo</a>
       </div></div></div></section>`;
 
   app.innerHTML = html;
+  app.classList.remove("view-enter"); void app.offsetWidth; app.classList.add("view-enter");
   bindMealButtons(app);
   if(after) after();
   $$(".main-nav a").forEach(a => a.classList.toggle("active",
     a.getAttribute("href") === "#" + path || (path === "/" && a.getAttribute("href") === "#/menu")));
   refreshIcons();
-  window.scrollTo({top:0});
+  window.scrollTo({top:0,behavior:"instant"});
 }
 window.addEventListener("hashchange", render);
 render();
